@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Academic Success — v0.1 Alpha</title>
+    <meta name="description" content="Academic Success — browser-based 3D comedy horror prototype (v0.1 Alpha)." />
+    <meta name="theme-color" content="#0a0e13" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d131a'/%3E%3Ctext x='32' y='46' font-family='monospace' font-size='38' font-weight='bold' text-anchor='middle' fill='%23f5c542'%3EA%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ===================== HUD ===================== -->
+      <div id="hud" class="hidden">
+        <div id="crosshair" aria-hidden="true"></div>
+        <div id="interaction-hint" class="hidden">[E] Interaction unavailable in v0.1 Alpha</div>
+        <div id="hud-bar">
+          <span id="hud-state">IDLE</span>
+          <span class="hud-sep">•</span>
+          <span id="hud-hint">ESC — Pause &nbsp;|&nbsp; F3 — Debug</span>
+        </div>
+      </div>
+
+      <!-- ================== MAIN MENU ================== -->
+      <section id="main-menu" class="screen">
+        <div class="menu-glow" aria-hidden="true"></div>
+        <div class="menu-content">
+          <header class="menu-header">
+            <p class="eyebrow">v0.1 Alpha — Technical Prototype</p>
+            <h1 class="game-logo">
+              <span class="logo-line">ACADEMIC</span>
+              <span class="logo-line logo-accent">SUCCESS</span>
+            </h1>
+            <p class="tagline">Comedy Horror · First Person · Browser 3D</p>
+          </header>
+
+          <nav class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+            <button id="btn-settings" class="btn" type="button">Settings</button>
+            <button id="btn-credits" class="btn" type="button">Credits</button>
+          </nav>
+
+          <footer class="menu-footer">
+            <span id="menu-version">Version 0.1.0-alpha</span>
+            <span>Three.js · Vite · WebGL 2</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =================== CREDITS =================== -->
+      <section id="credits-menu" class="screen hidden">
+        <div class="panel">
+          <p class="eyebrow">Academic Success</p>
+          <h2 class="panel-title">Credits</h2>
+          <ul class="credits-list">
+            <li><strong>Version</strong> — 0.1 Alpha (technical prototype)</li>
+            <li><strong>Design &amp; code</strong> — Academic Success Team</li>
+            <li><strong>Rendering</strong> — Three.js / WebGL 2</li>
+            <li><strong>Build</strong> — Vite · Hosting — Cloudflare Pages</li>
+            <li><strong>Assets</strong> — 100% procedural, no external visual assets</li>
+          </ul>
+          <div class="panel-actions">
+            <button id="btn-credits-back" class="btn btn-primary" type="button">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAUSE ==================== -->
+      <section id="pause-menu" class="screen hidden">
+        <div class="panel">
+          <p class="eyebrow">Simulation suspended</p>
+          <h2 class="panel-title">Paused</h2>
+          <nav class="panel-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+            <button id="btn-pause-settings" class="btn" type="button">Settings</button>
+            <button id="btn-quit" class="btn btn-danger" type="button">Return to main menu</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- =================== SETTINGS ================== -->
+      <section id="settings-menu" class="screen hidden">
+        <div class="panel panel-wide">
+          <p class="eyebrow">Configuration</p>
+          <h2 class="panel-title">Settings</h2>
+
+          <div class="settings-grid">
+            <label class="setting">
+              <span class="setting-label">Mouse sensitivity</span>
+              <input id="set-sensitivity" type="range" min="0.1" max="3" step="0.05" />
+              <output id="out-sensitivity">1.00</output>
+            </label>
+
+            <label class="setting">
+              <span class="setting-label">Master volume</span>
+              <input id="set-volume" type="range" min="0" max="1" step="0.01" />
+              <output id="out-volume">80%</output>
+            </label>
+
+            <label class="setting">
+              <span class="setting-label">Graphics quality</span>
+              <select id="set-quality">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <output id="out-quality">Medium</output>
+            </label>
+
+            <label class="setting setting-check">
+              <span class="setting-label">Fullscreen</span>
+              <input id="set-fullscreen" type="checkbox" />
+              <output>—</output>
+            </label>
+
+            <label class="setting setting-check">
+              <span class="setting-label">Visual effects (fog)</span>
+              <input id="set-effects" type="checkbox" />
+              <output>—</output>
+            </label>
+          </div>
+
+          <div class="panel-actions">
+            <button id="btn-settings-back" class="btn btn-primary" type="button">Back</button>
+            <button id="btn-settings-reset" class="btn btn-ghost" type="button">Reset defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================ DEBUG PANEL ================= -->
+      <div id="debug-panel" class="hidden" aria-hidden="true"></div>
+
+      <!-- ==================== TOAST =================== -->
+      <div id="toast" class="hidden" role="status"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
